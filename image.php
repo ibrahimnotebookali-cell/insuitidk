@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>image</title>
 </head>
 <body>
     
     <form action="" method="post" enctype="multipart/form-data">
 
-        <input type="file" name="myfile"><br>
-        <input type="Submit" values="Upload" name="btnsub">
+    <input type="file" name="myfile" accept=".pdf , .png "><br><br>
+    <input type="submit" value="Upload" name="btnsub">
 
     </form>
 </body>
@@ -21,26 +21,46 @@
 if(isset($_POST['btnsub']))
 {
 
-    $filename = $_FILES['myfile']['name'];
+    $filesize = $_FILES['myfile']['size'];
 
+    $maxsize = 2 * 1024 * 1024;
+
+    if($filesize > $maxsize)
+    {
+
+        echo "File is Greater Than 2MB";
+
+    }
+    $filename = $_FILES['myfile']['name'];
 
     $templocation = $_FILES['myfile']['tmp_name'];
 
-    $targetdir = "upload/";
+ echo $fileextention = strtolower(pathinfo($filename , PATHINFO_EXTENSION));
+
+    $allowerd_extension = array("pdf" , "png");
+
+    if(in_array($fileextention , $allowerd_extension))
+{
+    
+    $targetdir = "uploads/";
 
     $targetpath = $targetdir . $filename;
 
     if(move_uploaded_file($templocation , $targetpath))
     {
-
         echo "Successfully Saved";
 
-    }
-    else
+    }else
     {
-
-        echo "Failed";
-
+        echo "failed";
     }
+
+
 }
+
+
+
+
+}
+
 ?>
