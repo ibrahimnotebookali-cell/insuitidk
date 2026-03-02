@@ -20,47 +20,37 @@
 
 if(isset($_POST['btnsub']))
 {
+    $filename = $_FILES['myfile']['name'];
+    $templocation = $_FILES['myfile']['tmp_name'];
+    $targetdir = "uploads/".$filename;
+
+    $fileextention = strtolower(pathinfo($filename , PATHINFO_EXTENSION));
+    $allowerd_extension = array("pdf" , "png");
 
     $filesize = $_FILES['myfile']['size'];
-
     $maxsize = 2 * 1024 * 1024;
+
 
     if($filesize > $maxsize)
     {
-
         echo "File is Greater Than 2MB";
-
     }
-    $filename = $_FILES['myfile']['name'];
-
-    $templocation = $_FILES['myfile']['tmp_name'];
-
- echo $fileextention = strtolower(pathinfo($filename , PATHINFO_EXTENSION));
-
-    $allowerd_extension = array("pdf" , "png");
-
-    if(in_array($fileextention , $allowerd_extension))
-{
-    
-    $targetdir = "uploads/";
-
-    $targetpath = $targetdir . $filename;
-
-    if(move_uploaded_file($templocation , $targetpath))
-    {
-        echo "Successfully Saved";
-
-    }else
-    {
-        echo "failed";
+    elseif(!in_array($fileextention , $allowerd_extension))
+    {  
+        echo "File Extension Should be .PNG Or .PDF ";
     }
 
-
-}
-
-
-
-
+    else
+    {
+        if(move_uploaded_file($templocation , $targetdir))
+        {
+            echo "Uploaded";
+        }
+        else
+        {
+            echo " Not Uploaded";
+        }
+    }
 }
 
 ?>
